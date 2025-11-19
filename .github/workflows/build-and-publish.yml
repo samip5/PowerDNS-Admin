@@ -36,11 +36,10 @@ jobs:
       - name: Prepare
         id: prep
         run: |
-          DOCKER_IMAGE=samip5/pda
           GIT_BRANCH=${GITHUB_REF##*/}
           # Set the platforms to build for here and thus reduce duplicating it.
           PLATFORMS=amd64,arm64
-          TAGS="${DOCKER_IMAGE}:${GIT_BRANCH}, ghcr.io/${{ github.repository_owner }}/pda:${GIT_BRANCH}"
+          TAGS="ghcr.io/${{ github.repository_owner }}/pda:${GIT_BRANCH}"
           
           # Set output parameters.
           
